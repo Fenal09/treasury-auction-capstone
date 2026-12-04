@@ -1,0 +1,4 @@
+# FA550 capstone, Fenal Ashokbhai Ilasariya
+pandas>=2.0
+plotly>=5.20
+streamlit>=1.50
