@@ -8,9 +8,16 @@ I built an interactive dashboard using Python, Streamlit, and Plotly.
 
 https://fenal-treasury-auctions.streamlit.app
 
+The Results section can take 15 to 30 seconds the first time it loads because it runs 10,000 bootstrap redraws.
+
 ## Data
 
-I used the cleaned Treasury auction dataset from my A4 assignment. The full file has 5,774 rows and 58 columns. For this project, I selected 1,286 regular nominal Treasury note and bond auctions from January 2010 to October 2026.
+I used the cleaned Treasury auction dataset from my A4 assignment. The full cleaned file has 5,774 rows and 58 columns. For this project, I selected 1,286 regular nominal Treasury note and bond auctions from January 2010 to October 2026.
+
+The cleaned file was built from public data:
+
+- Treasury Securities Auctions data from Fiscal Data (U.S. Treasury), downloaded on 9 October 2026 (5,777 rows × 114 columns).
+- FRED daily series DFF, DGS2, and DGS10 (fed funds rate and 2-year and 10-year Treasury yields), joined on the auction date.
 
 The yield gap is the high accepted yield minus the median accepted yield, measured in basis points. Dealer share is the percentage of competitive awards received by primary dealers.
 
@@ -30,7 +37,7 @@ This is an association, not proof that dealer share causes the yield gap to chan
 
 ## Run the project locally
 
-Install Python, then download or clone this repository. Open a terminal inside the project folder and run:
+I tested this with Python 3.12 on Windows. Install Python, then download or clone this repository. Open a terminal inside the project folder and run:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -50,12 +57,23 @@ python tests/test_link1.py
 python tests/test_results.py
 ```
 
+Each file checks the app's numbers against a separate calculation and ends with a line like `11 of 11 checks passed`. In total, there are 39 checks (11 + 10 + 8 + 10).
+
+## Check the Timeline filter in the browser
+
+The tests check the filter logic, but not the mouse drag itself. To check it by hand:
+
+1. On the Timeline, drag across February to May 2022.
+2. The Scatter heading should say **Showing 28 of 1,286 auctions**.
+3. Click **Show all auctions**. The heading should go back to all 1,286 auctions.
+
 ## Limitations
 
 - Auctions in the same period can be affected by similar market conditions.
 - Many yield gaps have tied values because published yields are rounded.
 - Maturity groups do not all show the same relationship.
 - The Results view uses the full dataset, even when the Timeline filters the Scatter.
-- Clicking an individual auction does not yet open a separate detail panel.
+- Some dots sit on top of each other, so a few auctions are hard to hover over.
+- There is no detail panel for a single auction. I cut this feature to finish the core views.
 
 This project was developed for the FA550 Data Visualization Applications Capstone at Stevens Institute of Technology.
