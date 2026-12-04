@@ -1,6 +1,7 @@
+
 """FA550 capstone: Visual Analytics System. Views so far: Timeline (View 1), Scatter (View 2), Link 1.
 
-Run from this folder:  .\.venv\Scripts\python.exe -m streamlit run app.py
+Run from this folder:  .\\.venv\\Scripts\\python.exe -m streamlit run app.py
 """
 import streamlit as st
 
