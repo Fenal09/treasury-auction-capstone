@@ -21,6 +21,8 @@ The cleaned file was built from public data:
 
 The yield gap is the high accepted yield minus the median accepted yield, measured in basis points. Dealer share is the percentage of competitive awards received by primary dealers.
 
+The four raw files are in `data/raw/`. The three FRED series are public domain (citation requested): Board of Governors of the Federal Reserve System (US), retrieved from FRED, Federal Reserve Bank of St. Louis. `DATA_DICTIONARY.md` explains the columns the dashboard uses.
+
 ## How to use the dashboard
 
 1. **Timeline:** View monthly median yield gaps and dealer shares. Drag across the chart to select a period.
@@ -58,6 +60,23 @@ python tests/test_results.py
 ```
 
 Each file checks the app's numbers against a separate calculation and ends with a line like `11 of 11 checks passed`. In total, there are 39 checks (11 + 10 + 8 + 10).
+
+## Rebuild the cleaned data
+
+My A3/A4 pipeline notebook, `pipeline/a3_pipeline_revised.ipynb`, builds the cleaned file from the four raw files in `data/raw/`. To rebuild it, run these from the project folder:
+
+```bash
+python -m pip install pandas numpy matplotlib nbconvert ipykernel
+python -m nbconvert --to notebook --execute pipeline/a3_pipeline_revised.ipynb --output a3_pipeline_rebuilt.ipynb
+```
+
+This writes the rebuilt file to `data/clean/auctions_rates_clean.csv`, plus some validation charts in `pipeline/a3_validation_charts/`. It does not change the original notebook or `data/auctions_rates_clean.csv`. To compare the rebuilt file with the one the app uses, run:
+
+```bash
+python -c "a=open('data/clean/auctions_rates_clean.csv','rb').read(); b=open('data/auctions_rates_clean.csv','rb').read(); print('Exact same bytes:', a==b); print('Same bytes apart from line endings:', a.replace(b'\r\n',b'\n')==b.replace(b'\r\n',b'\n'))"
+```
+
+The second line should print `True`. On Mac or Linux the first line should also be `True`. On Windows it may say `False`, because pandas writes Windows line endings (`\r\n`) and my file uses `\n`. The data itself is the same.
 
 ## Check the Timeline filter in the browser
 
