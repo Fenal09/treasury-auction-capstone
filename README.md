@@ -78,6 +78,8 @@ python -c "a=open('data/clean/auctions_rates_clean.csv','rb').read(); b=open('da
 
 The second line should print `True`. On Mac or Linux the first line should also be `True`. On Windows it may say `False`, because pandas writes Windows line endings (`\r\n`) and my file uses `\n`. The data itself is the same.
 
+I tested this on Windows with Python 3.12 from a fresh download of this repository on 5 December 2026: the second line printed `True`.
+
 ## Check the Timeline filter in the browser
 
 The tests check the filter logic, but not the mouse drag itself. To check it by hand:
